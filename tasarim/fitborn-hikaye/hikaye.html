@@ -17,14 +17,9 @@
   .grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay;
     background-image: repeating-linear-gradient(115deg, #fff 0 1px, transparent 1px 6px); }
 
-  /* yellow diagonal slash */
-  .slash { position: absolute; left: -120px; top: 1050px; width: 1400px; height: 22px; background: var(--y); transform: rotate(-8deg); box-shadow: 0 0 40px rgba(246,207,0,.45); }
-  .slash.thin { top: 1105px; height: 6px; opacity: .55; left: 380px; width: 900px; }
 
   .logo { position: absolute; top: 120px; left: 50%; transform: translateX(-50%); width: 470px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.6)); }
 
-  .branch { position: absolute; top: 560px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 18px; font-weight: 800; font-size: 26px; letter-spacing: 9px; color: var(--y); white-space: nowrap; }
-  .branch::before, .branch::after { content: ""; width: 70px; height: 3px; background: var(--y); }
 
   .head { position: absolute; left: 70px; right: 70px; top: 1175px; font-family: 'Anton', sans-serif; text-transform: uppercase; line-height: .9; transform: skewX(-8deg); }
   .head .l1 { font-size: 150px; color: #fff; letter-spacing: 2px; }
@@ -47,10 +42,7 @@
   <div class="grain"></div>
 
   <img class="logo" src="logo.png" alt="FitBorn Gym">
-  <div class="branch">AMBER ŞUBESİ</div>
 
-  <div class="slash"></div>
-  <div class="slash thin"></div>
 
   <svg class="bolt" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 0 L6 56 H28 L18 100 L54 38 H32 Z" fill="#F6CF00"/></svg>
 
