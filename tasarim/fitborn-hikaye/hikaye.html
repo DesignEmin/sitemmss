@@ -3,62 +3,42 @@
 <head>
 <meta charset="utf-8">
 <title>FitBorn Gym Hikaye</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,600;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --y: #F6CF00; --ink: #0b0b0c; }
+  :root { --y: #F6CF00; --ink: #0d0d0e; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1080px; height: 1920px; background: var(--ink); overflow: hidden; }
   .story { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #fff; }
 
-  .photo { position: absolute; inset: 0; background: url(bina.png) center 38% / cover no-repeat; filter: saturate(.85) contrast(1.08) brightness(.92); transform: scale(1.04); }
+  .photo { position: absolute; inset: 0; background: url(bina.png) center 38% / cover no-repeat; filter: saturate(.8) contrast(1.05); }
   .shade { position: absolute; inset: 0;
-    background:
-      linear-gradient(180deg, rgba(11,11,12,.97) 0%, rgba(11,11,12,.9) 22%, rgba(11,11,12,.55) 32%, rgba(11,11,12,0) 42%, rgba(11,11,12,.35) 54%, rgba(11,11,12,.92) 66%, rgba(11,11,12,1) 100%); }
-  .grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay;
-    background-image: repeating-linear-gradient(115deg, #fff 0 1px, transparent 1px 6px); }
+    background: linear-gradient(180deg,
+      rgba(13,13,14,.92) 0%, rgba(13,13,14,.6) 20%, rgba(13,13,14,0) 32%,
+      rgba(13,13,14,0) 56%, rgba(13,13,14,.75) 68%, rgba(13,13,14,1) 80%); }
 
+  .logo { position: absolute; top: 110px; left: 50%; transform: translateX(-50%); width: 300px; }
 
-  .logo { position: absolute; top: 120px; left: 50%; transform: translateX(-50%); width: 470px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.6)); }
-
-
-  .head { position: absolute; left: 70px; right: 70px; top: 1175px; font-family: 'Anton', sans-serif; text-transform: uppercase; line-height: .9; transform: skewX(-8deg); }
-  .head .l1 { font-size: 150px; color: #fff; letter-spacing: 2px; }
-  .head .l2 { font-size: 196px; color: var(--y); letter-spacing: 3px; text-shadow: 0 10px 40px rgba(246,207,0,.25); }
-  .bolt { position: absolute; right: 80px; top: 1185px; width: 120px; transform: rotate(12deg); filter: drop-shadow(0 0 22px rgba(246,207,0,.6)); }
-
-  .tags { position: absolute; left: 70px; right: 70px; top: 1560px; display: flex; gap: 14px; }
-  .tag { flex: 1; text-align: center; padding: 18px 0; border: 2px solid rgba(255,255,255,.28); border-radius: 6px; font-weight: 800; font-size: 25px; letter-spacing: 3px; transform: skewX(-8deg); background: rgba(255,255,255,.04); }
-  .tag span { display: inline-block; transform: skewX(8deg); }
-
-  .cta { position: absolute; left: 50%; top: 1665px; transform: translateX(-50%) skewX(-8deg); background: var(--y); color: var(--ink); padding: 26px 64px; font-weight: 900; font-size: 36px; letter-spacing: 4px; white-space: nowrap; box-shadow: 0 16px 40px rgba(246,207,0,.35); border-radius: 4px; }
-  .cta span { display: inline-flex; align-items: center; gap: 20px; transform: skewX(8deg); }
-  .cta svg { width: 34px; height: 34px; }
+  .bottom { position: absolute; left: 0; right: 0; top: 1360px; text-align: center; }
+  .head { font-family: 'Anton', sans-serif; font-size: 132px; line-height: 1; letter-spacing: 4px; text-transform: uppercase; }
+  .head span { color: var(--y); }
+  .rule { width: 64px; height: 4px; background: var(--y); margin: 36px auto 30px; }
+  .sub { font-weight: 500; font-size: 26px; letter-spacing: 8px; color: rgba(255,255,255,.75); }
+  .cta { display: inline-block; margin-top: 56px; padding: 22px 56px; border: 2px solid var(--y); color: var(--y); font-weight: 700; font-size: 26px; letter-spacing: 6px; }
 </style>
 </head>
 <body>
 <div class="story">
   <div class="photo"></div>
   <div class="shade"></div>
-  <div class="grain"></div>
 
   <img class="logo" src="logo.png" alt="FitBorn Gym">
 
-
-  <svg class="bolt" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 0 L6 56 H28 L18 100 L54 38 H32 Z" fill="#F6CF00"/></svg>
-
-  <div class="head">
-    <div class="l1">Gücünü</div>
-    <div class="l2">Keşfet</div>
+  <div class="bottom">
+    <div class="head">Gücünü <span>Keşfet</span></div>
+    <div class="rule"></div>
+    <div class="sub">FITNESS · BODY BUILDING · PİLATES</div>
+    <div class="cta">ŞİMDİ ÜYE OL</div>
   </div>
-
-  <div class="tags">
-    <div class="tag"><span>FITNESS</span></div>
-    <div class="tag"><span>BODY BUILDING</span></div>
-    <div class="tag"><span>PİLATES</span></div>
-  </div>
-
-  <div class="cta"><span>ŞİMDİ ÜYE OL
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></div>
 </div>
 </body>
 </html>
