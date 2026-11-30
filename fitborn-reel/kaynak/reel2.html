@@ -1,0 +1,189 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF;}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2) format('woff2');}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+:root{--y:#f7d900}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#070707;font-family:Anton,Impact,sans-serif;color:#fff;text-transform:uppercase}
+.layer{position:absolute;inset:0}
+#bgGrad{background:radial-gradient(ellipse at 50% 42%,#2a2400 0%,#0b0b0b 55%,#000 100%)}
+#speed{opacity:0;background:repeating-linear-gradient(90deg,transparent 0 70px,rgba(247,217,0,.10) 70px 74px)}
+#vignette{background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.75) 100%)}
+#flash{background:#fff;opacity:0}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;visibility:hidden}
+.g{position:relative;display:inline-block;line-height:.88;text-align:center}
+.g span{position:absolute;left:0;top:0;width:100%}
+.g .r{color:#ff1e3c;mix-blend-mode:screen}
+.g .c{color:#00e5ff;mix-blend-mode:screen}
+.g .m{position:relative}
+.y{color:var(--y)}
+.ol{color:transparent;-webkit-text-stroke:5px #fff}
+.sub{font-family:"DejaVu Sans",sans-serif;font-weight:700;letter-spacing:10px;font-size:46px}
+/* word scene */
+#s3{justify-content:center}
+#word{font-size:330px}
+/* campaign */
+.tag{background:var(--y);color:#000;font-size:120px;padding:10px 50px;letter-spacing:6px}
+.plan{width:900px;margin-top:60px;display:flex;align-items:center;justify-content:space-between;border-top:6px solid rgba(255,255,255,.15);padding-top:40px}
+.plan .l{font-family:"DejaVu Sans",sans-serif;font-weight:700;font-size:48px;letter-spacing:4px;line-height:1.2}
+.plan .l b{display:block;font-family:Anton;font-weight:400;font-size:150px;letter-spacing:0;line-height:1}
+.plan .n{font-size:300px;line-height:.85;color:var(--y);text-align:right}
+.plan .n small{display:block;font-size:80px;color:#fff;letter-spacing:8px}
+/* hours */
+#clock{margin-bottom:50px}
+.hrs{font-size:250px;line-height:.9}
+/* logo */
+#logoCv{position:absolute;left:0;top:0}
+#endInfo{position:absolute;left:0;right:0;top:1330px;display:flex;flex-direction:column;align-items:center}
+.pinrow{display:flex;align-items:center;gap:20px;font-size:88px;letter-spacing:3px}
+.cta{margin-top:50px;background:var(--y);color:#000;font-family:"DejaVu Sans",sans-serif;font-weight:700;font-size:50px;letter-spacing:3px;padding:30px 60px;border-radius:100px}
+.info2{margin-top:36px;font-family:"DejaVu Sans",sans-serif;font-weight:700;font-size:40px;letter-spacing:5px;color:#ddd}
+#fx{position:absolute;left:0;top:0}
+#grain{opacity:.07;mix-blend-mode:screen}
+#lb1,#lb2{position:absolute;left:0;right:0;height:0;background:#000}
+#lb1{top:0}#lb2{bottom:0}
+</style></head>
+<body><div id="stage">
+<div id="shake" class="layer">
+  <div class="layer" id="bgGrad"></div>
+  <div class="layer" id="speed"></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+
+  <div class="scene" id="s1"><div class="g" id="dur" style="font-size:520px"></div><div class="sub y" id="durSub" style="margin-top:30px">KAYDIRMADAN ÖNCE İZLE</div></div>
+
+  <div class="scene" id="s2">
+    <svg id="pin" width="190" height="260" viewBox="0 0 100 136"><path d="M50 0C22 0 0 22 0 50c0 36 50 86 50 86s50-50 50-86C100 22 78 0 50 0z" fill="#f7d900"/><circle cx="50" cy="48" r="18" fill="#070707"/></svg>
+    <div class="g" id="bk" style="font-size:270px;margin-top:40px"></div>
+    <div class="ol" id="ck" style="font-size:190px;line-height:1">ÇAKIRLAR</div>
+  </div>
+
+  <div class="scene" id="s3"><div class="g" id="word"></div></div>
+
+  <div class="scene" id="s4">
+    <div class="tag" id="tag">KAMPANYA</div>
+    <div class="plan" id="p1"><div class="l">ÜYELİK<b>6 AY</b></div><div class="n" id="n1">3<small>TAKSİT</small></div></div>
+    <div class="plan" id="p2"><div class="l">ÜYELİK<b>12 AY</b></div><div class="n" id="n2">6<small>TAKSİT</small></div></div>
+  </div>
+
+  <div class="scene" id="s5">
+    <svg id="clock" width="300" height="300" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" fill="none" stroke="#f7d900" stroke-width="6"/>
+      <g id="hh"><rect x="47.5" y="24" width="5" height="28" rx="2.5" fill="#fff"/></g>
+      <g id="mh"><rect x="48.5" y="12" width="3" height="40" rx="1.5" fill="#f7d900"/></g>
+      <circle cx="50" cy="50" r="5" fill="#fff"/>
+    </svg>
+    <div class="sub" id="hsub">SABAHTAN GECEYE AÇIĞIZ</div>
+    <div class="hrs" id="h1" style="margin-top:70px">07:00</div>
+    <div class="hrs y" id="hdash" style="font-size:140px;line-height:.8">—</div>
+    <div class="hrs y" id="h2">23:00</div>
+  </div>
+
+  <div class="scene" id="s6">
+    <canvas id="logoCv" width="1080" height="1920"></canvas>
+    <div id="endInfo">
+      <div class="pinrow" id="loc"><svg width="70" height="95" viewBox="0 0 100 136"><path d="M50 0C22 0 0 22 0 50c0 36 50 86 50 86s50-50 50-86C100 22 78 0 50 0z" fill="#f7d900"/><circle cx="50" cy="48" r="18" fill="#070707"/></svg>BATIKENT · ÇAKIRLAR</div>
+      <div class="info2" id="inf">07:00 – 23:00 · TAKSİTLİ ÜYELİK</div>
+      <div class="cta" id="cta">BİLGİ & KAYIT İÇİN DM AT</div>
+    </div>
+  </div>
+</div>
+  <div class="layer" id="vignette"></div>
+  <canvas class="layer" id="grain" width="270" height="480" style="width:1080px;height:1920px"></canvas>
+  <div class="layer" id="flash"></div>
+</div>
+<img id="logoImg" src="logo.png" style="display:none">
+<script>
+const BEAT=.5,DUR=15;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+const back=x=>{x=clamp(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+function G(id,txt,cls=''){const e=$(id);e.innerHTML=`<span class="r">${txt}</span><span class="c">${txt}</span><span class="m ${cls}">${txt}</span>`;}
+function glitch(id,amt,t){const e=$(id),[r,c]=e.children;seed=Math.floor(t*30)*97+id.length;
+  const a=amt*(rnd()>.4?1:.2);r.style.transform=`translate(${-a*(.6+rnd())}px,${(rnd()-.5)*a*.4}px)`;c.style.transform=`translate(${a*(.6+rnd())}px,${(rnd()-.5)*a*.4}px)`;
+  r.style.opacity=c.style.opacity=amt>0.5?1:0;
+  const s=amt>8&&rnd()>.5?`inset(${rnd()*60}% 0 ${rnd()*30}% 0)`:'none';e.children[2].style.clipPath=s;}
+function show(id,on){$(id).style.visibility=on?'visible':'hidden';}
+function pop(el,t,st,len=.25,from=1.8){const p=back((t-st)/len);el.style.opacity=t<st?0:clamp((t-st)/.05);el.style.transform=`scale(${from+(1-from)*p})`;}
+function slideY(el,t,st,len=.3,d=300){const p=eo((t-st)/len);el.style.opacity=t<st?0:p;el.style.transform=`translateY(${(1-p)*d}px)`;}
+function slideX(el,t,st,dir=1,len=.3){const p=eo((t-st)/len);el.style.opacity=t<st?0:1;el.style.transform=`translateX(${(1-p)*1200*dir}px)`;}
+
+G('dur','DUR!');G('bk',"BATIKENT");
+const WORDS=[[3.0,'BAHANE',0],[3.5,'YOK',1],[4.0,'SADECE',0],[4.5,'SONUÇ',1]];
+
+// particles
+const fx=$('fx').getContext('2d');const P=[];seed=42;
+for(let i=0;i<90;i++)P.push({x:rnd()*1080,y:rnd()*1920,s:40+rnd()*160,r:1.5+rnd()*4,ph:rnd()*6.28,a:.3+rnd()*.6});
+function particles(t,boost){fx.clearRect(0,0,1080,1920);fx.fillStyle='#f7d900';
+  for(const p of P){const y=((p.y-t*p.s*(1+boost*3))%1920+1920)%1920;const x=p.x+Math.sin(t*1.5+p.ph)*30;
+    fx.globalAlpha=p.a*(.6+.4*Math.sin(t*4+p.ph));fx.beginPath();fx.arc(x,y,p.r,0,6.28);fx.fill();}
+  fx.globalAlpha=1;}
+// grain
+const g=$('grain').getContext('2d');
+function grain(f){seed=f*7919+13;const img=g.createImageData(270,480);for(let i=0;i<img.data.length;i+=4){const v=rnd()*255;img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255;}g.putImageData(img,0,0);}
+// lightning
+function bolt(ctx,x1,y1,x2,y2,sd,w){seed=sd;const pts=[[x1,y1]];const n=14;for(let i=1;i<n;i++){const k=i/n;pts.push([x1+(x2-x1)*k+(rnd()-.5)*140,y1+(y2-y1)*k+(rnd()-.5)*40]);}pts.push([x2,y2]);
+  ctx.save();ctx.strokeStyle='#fff';ctx.lineWidth=w;ctx.shadowColor='#f7d900';ctx.shadowBlur=40;ctx.lineJoin='round';ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();ctx.restore();}
+// logo canvas
+const lc=$('logoCv').getContext('2d');const L=$('logoImg');
+function logoScene(t){const lt=t-11.0;lc.clearRect(0,0,1080,1920);if(lt<0)return;
+  // bolts
+  if((lt>0&&lt<.12)||(lt>.5&&lt<.6)){bolt(lc,300,0,520,700,lt<.3?11:23,8);bolt(lc,820,0,600,650,lt<.3?17:29,5);}
+  const W=880,H=W*L.naturalHeight/L.naturalWidth;const p=back((lt-.05)/.5);const sc=lt<.05?0:(.3+.7*p)*(1+.015*Math.sin(lt*3));
+  const cx=540,cy=760-(lt>0.6?Math.abs(Math.sin((lt-.6)*Math.PI*2))*10:0);
+  lc.save();lc.globalAlpha=clamp((lt-.05)/.1);lc.translate(cx,cy);lc.scale(sc,sc);
+  lc.shadowColor='rgba(247,217,0,.55)';lc.shadowBlur=60;lc.drawImage(L,-W/2,-H/2,W,H);lc.shadowBlur=0;
+  // light sweep restricted to logo pixels
+  const sx=-W/2-400+((lt-.7)/.8)*(W+800);
+  if(lt>.7&&lt<1.5){lc.globalCompositeOperation='source-atop';const gr=lc.createLinearGradient(sx-120,0,sx+120,0);
+    gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,.75)');gr.addColorStop(1,'rgba(255,255,255,0)');
+    lc.fillStyle=gr;lc.setTransform(sc,0,-.3*sc,sc,cx,cy);lc.fillRect(-W,-H/2,W*2,H);}
+  lc.restore();}
+
+window.render=function(t,f){
+  const bp=(t%BEAT)/BEAT,pulse=Math.exp(-bp*7);
+  const S={s1:[0,1],s2:[1,3],s3:[3,5],s4:[5,9],s5:[9,11],s6:[11,99]};
+  for(const k in S)show(k,t>=S[k][0]&&t<S[k][1]);
+  // impacts: bigger shake + flash
+  const hits=[0,1,3,3.5,4,4.5,5,6,7,9,11,11.5];let hit=0;for(const h of hits)if(t>=h&&t<h+.3)hit=Math.max(hit,1-(t-h)/.3);
+  const sh=hit*hit*28+pulse*4;seed=Math.floor(t*30)*31+7;
+  $('shake').style.transform=`translate(${(rnd()-.5)*sh}px,${(rnd()-.5)*sh}px) scale(${1+hit*.03})`;
+  let fl=0;for(const h of [0,1,5,11,11.5])if(t>=h&&t<h+.15)fl=Math.max(fl,(1-(t-h)/.15)*.85);$('flash').style.opacity=fl;
+  $('bgGrad').style.opacity=.7+.3*pulse;
+  const boost=(t>4.5&&t<5)||(t>10.5&&t<11)?1:0;$('speed').style.opacity=boost?.9:0;$('speed').style.backgroundPosition=`${t*900}px 0`;
+  particles(t,boost);
+  // S1
+  pop($('dur'),t,0,.22,2.6);glitch('dur',t<.35?22:(t%0.5<.08?12:2),t);slideY($('durSub'),t,.45,.25,120);
+  // S2
+  {const p=eo((t-1)/.3);const pe=$('pin');pe.style.opacity=t<1?0:1;pe.style.transform=`translateY(${(1-p)*-900}px) scaleY(${t>1.3&&t<1.45?.85:1})`;}
+  pop($('bk'),t,1.5,.25,2);glitch('bk',t<1.75?16:2,t);slideX($('ck'),t,2.0,1,.3);
+  // S3 words — inverted background on alternate beats
+  {let w=null;for(const x of WORDS)if(t>=x[0])w=x;if(w&&t<5){if($('word').dataset.w!==w[1]){G('word',w[1]);$('word').dataset.w=w[1];}
+    const inv=w[2];$('s3').style.background=inv?'#f7d900':'transparent';$('word').children[2].style.color=inv?'#000':'#fff';
+    const lt=t-w[0];$('word').style.transform=`scale(${1.35-.35*eo(lt/.18)+lt*.15}) rotate(${inv?-3:0}deg)`;glitch('word',lt<.1?18:0,t);}}
+  // S4 campaign
+  {const tg=$('tag');const p=back((t-5.05)/.3);tg.style.opacity=t<5.05?0:1;tg.style.transform=`rotate(${-8+3*(1-p)}deg) scale(${2.5-1.5*p})`;}
+  slideX($('p1'),t,5.6,-1,.3);slideX($('p2'),t,6.6,1,.3);
+  pop($('n1'),t,6.0,.25,2.6);pop($('n2'),t,7.0,.25,2.6);
+  if(t>7.5){const s=1+.04*Math.sin((t-7.5)*Math.PI*4);$('n1').style.transform=`scale(${s})`;$('n2').style.transform=`scale(${s})`;}
+  // S5 hours
+  {const ht=clamp((t-9.1)/1.2);const hour=7+16*eio(ht);$('hh').setAttribute('transform',`rotate(${hour*30} 50 50)`);$('mh').setAttribute('transform',`rotate(${hour*360} 50 50)`);}
+  pop($('clock'),t,9.0,.25,.3);slideY($('hsub'),t,9.15,.25,80);pop($('h1'),t,9.3,.2,2);pop($('hdash'),t,9.55,.2,.2);pop($('h2'),t,9.8,.22,2.2);
+  // S6
+  logoScene(t);slideY($('loc'),t,12.0,.3,150);slideY($('inf'),t,12.4,.3,100);
+  {const c=$('cta');const ct=t-12.8;c.style.opacity=ct<0?0:clamp(ct/.15);c.style.transform=`scale(${ct<0?.5:(.5+.5*back(ct/.3))*(1+.035*Math.sin(Math.max(0,ct-.3)*9))})`;}
+  // letterbox squeeze before logo
+  const lbh=t>10.6&&t<11?eo((t-10.6)/.3)*960:0;$('lb1').style.height=$('lb2').style.height=lbh+'px';
+  grain(f);
+};
+</script>
+<div id="lb1"></div><div id="lb2"></div>
+<script>
+// move letterbox into stage
+document.getElementById('stage').append(document.getElementById('lb1'),document.getElementById('lb2'));
+</script>
+</body></html>
